@@ -1,0 +1,109 @@
+//***************************************************//
+// Author: Antquan Smiley II
+// Date: 12/4/2026
+// Descrption: A program that calculates the students grade average
+//***************************************************//
+
+using System;
+using System.Linq;
+
+namespace GradeReport
+{
+    public class GradeCalculator
+    {
+        // Properties
+        public string StudentName { get; set; }
+        public int[] Grades { get; set; }
+
+        // Calculates and returns the average grade
+        public double CalculateAverage()
+        {
+            if (Grades == null || Grades.Length == 0)
+            {
+                return 0.0;
+            }
+            return Grades.Average();
+        }
+
+        // Returns the letter grade based on the calculated average
+        public string GetLetterGrade()
+        {
+            double average = CalculateAverage();
+
+            if (average >= 90) return "A";
+            if (average >= 80) return "B";
+            if (average >= 70) return "C";
+            if (average >= 60) return "D";
+            return "F";
+        }
+
+        // Returns the highest grade in the array
+        public int GetHighestGrade()
+        {
+            if (Grades == null || Grades.Length == 0) return 0;
+            return Grades.Max();
+        }
+
+        // Returns the lowest grade in the array
+        public int GetLowestGrade()
+        {
+            if (Grades == null || Grades.Length == 0) return 0;
+            return Grades.Min();
+        }
+
+        // Prints a formatted grade report
+        public void DisplayGradeReport()
+        {
+            Console.WriteLine("====================================");
+            Console.WriteLine($"Grade Report for: {StudentName}");
+            Console.WriteLine("====================================");
+            Console.WriteLine($"All Grades:    {string.Join(", ", Grades)}");
+            Console.WriteLine($"Average Grade: {CalculateAverage():F2}");
+            Console.WriteLine($"Letter Grade:  {GetLetterGrade()}");
+            Console.WriteLine($"Highest Grade: {GetHighestGrade()}");
+            Console.WriteLine($"Lowest Grade:  {GetLowestGrade()}");
+            Console.WriteLine("====================================");
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // 1. Create a GradeCalculator object for "John Smith"
+            GradeCalculator studentCalc = new GradeCalculator
+            {
+                StudentName = "John Smith",
+                // 2. Manually assign at least 5 test grades
+                Grades = new int[] { 88, 92, 76, 95, 84, 87 }
+            };
+
+            // 3. Display the grade report
+            studentCalc.DisplayGradeReport();
+
+            // 4. Calculate and display additional statistics
+            double average = studentCalc.CalculateAverage();
+            int aboveAverageCount = 0;
+            int belowAverageCount = 0;
+
+            foreach (int grade in studentCalc.Grades)
+            {
+                if (grade > average)
+                {
+                    aboveAverageCount++;
+                }
+                else if (grade < average)
+                {
+                    belowAverageCount++;
+                }
+            }
+
+            int range = studentCalc.GetHighestGrade() - studentCalc.GetLowestGrade();
+
+            Console.WriteLine("\nAdditional Statistics:");
+            Console.WriteLine($"Grades above average: {aboveAverageCount}");
+            Console.WriteLine($"Grades below average: {belowAverageCount}");
+            Console.WriteLine($"Grade range:          {range}");
+        }
+    }
+}
